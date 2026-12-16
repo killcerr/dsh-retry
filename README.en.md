@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-A Host plugin for DeepSeekRuntime (DSH) `0.3.0-rc.1` that retries failed model requests according to ordered error-code rules, with an independent retry budget for every matched code.
+A Host plugin for DeepSeekRuntime (DSH) `0.3.0-rc.1` and other releases in the same series that retries failed model requests according to ordered error-code rules, with an independent retry budget for every matched code.
 
 ## Features
 
@@ -121,7 +121,33 @@ This intentionally bypasses provider safety choices. Only retry errors that can 
 
 ## Installation
 
-This directory is a local DSH bundle named `dsh-retry` with `engines.dsh: ^0.3.0-rc.1`. Install it from DSH's **Plugins** page with **Add plugin**, or through `plugin_manager` with the local directory. Its bundle patch inserts the Host row `dsh-retry`.
+This plugin is a DSH bundle named `dsh-retry` with `engines.dsh: ^0.3.0-rc.1`. Its bundle patch inserts the Host row `dsh-retry` and installation adds it to the profile's bundle list automatically.
+
+### Install from GitHub with `dsh plugin`
+
+Requires `git` and `pnpm` on `PATH`. Replace `<profile>` with the target profile (for example `web`, `desktop`, `tui`, or `headless`):
+
+```bash
+# GitHub shorthand
+dsh plugin --profile <profile> add github:killcerr/dsh-retry
+
+# Or the full repository URL
+dsh plugin --profile <profile> add https://github.com/killcerr/dsh-retry
+```
+
+- The default branch's latest commit is installed and its exact commit is recorded in the profile's `pnpm-lock.yaml`.
+- Private repositories require Git credentials that can read the repository (for example after `gh auth login`).
+- Pin a commit by appending it to the spec: `dsh plugin --profile <profile> add 'github:killcerr/dsh-retry#<commit>'`.
+- DSH adds `dsh-retry` to the profile's `dsh.profile.bundles` automatically; restart DSH or start a new session to load it.
+- Uninstall with `dsh plugin --profile <profile> remove dsh-retry`. If you overrode the `dsh-retry` row in the profile's user patch, remove that entry too.
+
+### Local installation
+
+Install from DSH's **Plugins** page with **Add plugin** and select this directory, or through `plugin_manager` with the local directory. During development you can also run:
+
+```bash
+dsh plugin --profile <profile> add link:/absolute/path/to/dsh-retry
+```
 
 Out of the box, `match: "*"` retries every error code independently up to three times. Override the `dsh-retry` row's `config` in the profile patch to change rules without editing source.
 

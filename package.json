@@ -10,6 +10,14 @@
     "retry"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/killcerr/dsh-retry.git"
+  },
+  "homepage": "https://github.com/killcerr/dsh-retry#readme",
+  "bugs": {
+    "url": "https://github.com/killcerr/dsh-retry/issues"
+  },
   "type": "module",
   "main": "./index.js",
   "exports": {

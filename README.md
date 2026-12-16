@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-面向 DeepSeekRuntime（DSH）`0.3.0-rc.1` 的 Host 插件：模型请求失败时，按规则匹配错误码，并为每个命中的错误码维护独立的重试次数。
+面向 DeepSeekRuntime（DSH）`0.3.0-rc.1` 及同系列版本的 Host 插件：模型请求失败时，按规则匹配错误码，并为每个命中的错误码维护独立的重试次数。
 
 ## 功能
 
@@ -141,7 +141,33 @@ DSH 的 `agent/request-error` 载荷包含 `failure.code`、`failure.message`、
 
 ## 安装
 
-本目录是可本地安装的 DSH bundle，包名为 `dsh-retry`，兼容 `engines.dsh: ^0.3.0-rc.1`。在 DSH 的 **Plugins** 页面使用 **Add plugin** 选择本目录，或由 `plugin_manager` 以本地目录安装。安装后 bundle patch 会插入 id 为 `dsh-retry` 的 Host 插件行。
+本插件是 DSH bundle，包名为 `dsh-retry`，兼容 `engines.dsh: ^0.3.0-rc.1`。安装后 bundle patch 会插入 id 为 `dsh-retry` 的 Host 插件行，并自动加入 profile 的 bundle 列表。
+
+### 通过 `dsh plugin` 从 GitHub 安装
+
+需要可用的 `git` 与 `pnpm`。把 `<profile>` 换成要安装到的 profile（例如 `web`、`desktop`、`tui` 或 `headless`）：
+
+```bash
+# GitHub 简写
+dsh plugin --profile <profile> add github:killcerr/dsh-retry
+
+# 或完整仓库地址
+dsh plugin --profile <profile> add https://github.com/killcerr/dsh-retry
+```
+
+- 默认安装仓库默认分支的最新提交，精确提交会记录在 profile 的 `pnpm-lock.yaml` 中。
+- 私有仓库要求当前 git 凭据可读该仓库（例如已执行 `gh auth login`）。
+- 需要固定版本时在链接后加提交号：`dsh plugin --profile <profile> add 'github:killcerr/dsh-retry#<commit>'`。
+- 安装后 DSH 会把 `dsh-retry` 自动加入 profile 的 `dsh.profile.bundles`；重启 DSH 或新开会话后生效。
+- 卸载：`dsh plugin --profile <profile> remove dsh-retry`。若曾在 profile 的用户 patch 中覆盖过 `id: dsh-retry` 的配置，请一并删除该条目。
+
+### 本地安装
+
+在 DSH 的 **Plugins** 页面使用 **Add plugin** 选择本目录，或由 `plugin_manager` 以本地目录安装；开发时也可以用：
+
+```bash
+dsh plugin --profile <profile> add link:/absolute/path/to/dsh-retry
+```
 
 安装后的效果：
 

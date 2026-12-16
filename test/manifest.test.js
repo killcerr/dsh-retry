@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 
-test('bundle manifest is a local DSH 0.3.0-rc.1 bundle with runtime exports', () => {
+test('bundle manifest is an installable DSH 0.3.0-rc.1 bundle with runtime exports', () => {
   assert.equal(manifest.name, 'dsh-retry')
   assert.equal(manifest.type, 'module')
+  assert.equal(manifest.repository.url, 'git+https://github.com/killcerr/dsh-retry.git')
   assert.equal(manifest.engines.dsh, '^0.3.0-rc.1')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.exports['.'], './index.js')
