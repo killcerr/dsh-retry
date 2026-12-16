@@ -1,0 +1,48 @@
+{
+  "name": "dsh-retry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rule-based automatic retry for DeepSeekRuntime model requests with independent per-error-code budgets",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "retry"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.js\"",
+    "check": "node --check index.js && node --check lib/config.js && node --check lib/matcher.js && node --check lib/retry.js && node --check lib/projection.js && node --test --test-isolation=none \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0",
+    "zod": "4.6.6"
+  }
+}

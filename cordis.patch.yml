@@ -1,0 +1,20 @@
+# dsh-retry bundle layer for DSH 0.3.0-rc.1.
+#
+# The plugin prepends its agent/request-error listener, so rules below claim
+# their matching failure codes before the built-in dsh-llm-retry executor.
+# Unmatched codes follow `fallback` (downstream delegates to the built-in
+# executor and any other recovery listeners).
+- insert:
+    - id: dsh-retry
+      name: dsh-retry
+      config:
+        enabled: true
+        rules:
+          # 匹配全部错误码；每个错误码各自独立重试 3 次。
+          - match: "*"
+            retries: 3
+        backoff:
+          initialDelayMs: 500
+          maxDelayMs: 10000
+          jitterRatio: 0.1
+        fallback: downstream

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Retry by error code",
+    "description": "Retries failed model requests with an independent retry budget for each matched error code. Rules match one code, several codes, glob patterns, or every code with \"*\". A matched code is retried even when it is marked retry=false or excluded from the provider's retryable codes; once its budget is exhausted, recovery stops instead of falling through to DSH's built-in retry. Configure rules, backoff, and fallback in the plugin config. Each retry is another billed model request."
+  }
+}
